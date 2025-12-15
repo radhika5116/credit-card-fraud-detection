@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}
+    Predict-data
+{% endblock title %}
+{% block style %}
+.fraud-header{
+	text-align:center;
+	font-weight:bold;
+	margin-top:25px;
+	margin-left:auto;
+	margin-right:auto;
+	margin-bottom:50px;
+	width:20%;
+	color:black;
+	background:#F0FFF0;
+}
+.result-table1
+{
+	border:1px solid black;
+	width:50%;
+	margin-left:auto;
+	margin-right:auto;
+	text-align:left;
+	margin-bottom:100px;
+	background:#F0FFFF;
+	border:1px solid pink;
+	color:#fff;
+}
+
+{% endblock style %}
+{% block content %}
+<main id="main" >
+<div class=fraud-container style="margin-bottom: 10px;">
+		<h4 class="fraud-header">Predicted Data Result</h4>
+
+	<div class="result-table1">
+		<table class="table table-bordered">
+			<tr>
+				<th class="data">Algorithm Name</th>
+				<th class="data">Accuracy Score</th>
+				<th class="data">Result</th>
+			</tr>
+			<tr>
+				<td class="data">Random Forest Classifier</td>
+				<td class="data">99.89</td>
+				<td class="data"><strong>{{ prediction_result }}</strong></td>
+			</tr>
+		</table>
+	</div>  
+</main>
+{% endblock content %}

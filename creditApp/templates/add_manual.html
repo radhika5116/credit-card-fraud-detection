@@ -1,0 +1,297 @@
+{% extends "base.html"%}
+{% block title %}
+Predict-manual
+{% endblock title %}
+{% block style %}
+#main-container{
+	width: 100%;
+	margin:auto;
+	height: 100vh;
+	margin-top: 10px; 
+	display: flex;
+	flex-direction: row;
+}
+#main-container .inner-box{
+
+	width: 300px;
+	height: 200px;
+	margin : auto auto;
+	border : 2px solid black;
+}
+#main-container .inner-box .circle{
+	fill: #5cb874;
+}
+.fraud-container{
+	width: 70%;
+	border: 2px solid black;
+	margin: auto auto;
+	margin-top: 30px;
+	margin-bottom: 30px;
+    border-radius:12px;
+    {% comment %} box-shadow:5px 5px 5px grey; {% endcomment %}
+    background-color:white;
+}
+.fraud-container .fraud-header-container{
+	background-color: #F0FFFF;
+	color:black;
+	margin-top: 0px ;
+	padding-top: 5px ;
+	padding-bottom: 5px ;
+	border-radius:12px 12px 0px 0px;
+}
+.fraud-container .fraud-buttons-container{
+	display: flex;
+	flex-direction:column;
+	margin: 10px;
+	padding: 20px;
+}
+.fraud-container .fraud-header-container{
+	background-color: #F0FFFF;
+	border:1px solid black;
+}
+.fraud-container .fraud-header-container .fraud-header{
+	text-align: center;
+	color: black;
+	background-color: #F0FFFF;
+	
+}
+.fraud-container #fraud-buttons-container .fraud-buttons{
+	margin: 20px auto 20px auto;
+	padding: 15px;
+	width: 50%;
+	color: #FFFFFF;
+	font-size: 20px;
+	text-align: center;
+}
+.fraud-container #fraud-buttons-container a{
+	text-decoration: none;
+	background-color: #47478D;	
+}
+.fraud-container #fraud-buttons-container .fraud-buttons:hover{
+	opacity: 0.8; 
+}
+.main{
+	margin-bottom: 103px;
+}
+
+.fraud-container .manual-form .main{
+	display: grid;
+	grid-template-rows: repeat(6,100px);
+	grid-template-columns: repeat(5,1fr);
+
+}
+.manual-form {
+    height: 60vh; /* Set a fixed height */
+    overflow-y: auto; /* Enable vertical scrolling */
+    margin-bottom: 20px;
+}
+.fraud-container .manual-form .manual-inputfield{
+	padding: 20px;
+}
+.fraud-container .manual-form .manual-inputfield label{
+	margin: 10px;
+	font-weight:bold;
+}
+.fraud-container .manual-form .manual-inputfield input{
+	margin: 5px;
+	padding: 0px;
+	width: 80%;
+	height: 50%;
+}
+#btn{
+	width: 25%;
+    height:44px;
+	margin-top: 0px;
+	margin-bottom: 0px;
+    margin-left:21em;
+	padding: 0px;
+	font-size: 16px;
+	border-style: none;
+}
+.btn:hover{
+	opacity: 0.4;
+}
+.btn-cover2{
+	width: 90%;
+	margin: 20px auto 10px auto;
+}
+#icon{
+	margin-top:15px;
+	margin-left:833px;
+}
+{% endblock style %}
+{% block content %}
+<main id="main" >
+<div class=fraud-container>
+	<div class=fraud-header-container>
+		<h4 class="fraud-header"><b>Enter Data Manually</b></h4>
+	</div>
+	<!-- Icon trigger modal -->
+<i id="icon" class="fas fa-info-circle" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-toggle="tooltip" title="Click for instructions"></i>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel"><b>Instructions</b></h5>
+        {% comment %} <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button> {% endcomment %}
+      </div>
+      <div class="modal-body">
+        <p><b>Time:</b> The time field should be entered in seconds. It represents the time elapsed since the first transaction in the dataset. Make sure to start counting from zero for the first transaction.</p>
+		<p><b>V1 to V28:</b> These features are likely to be numerical values representing different aspects of the transaction. Ensure that the input for each feature is a numerical value.</p>
+		<p><b>Amount:</b> Enter the amount of the transaction. This should be a numerical value representing the transaction amount.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger btn-sm" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+	<div class="manual-form">
+		<form method="POST" action="{% url 'predict_data_manually' %}">
+			{% csrf_token %}
+
+			<main class="main" style="margin-bottom: 54px;
+			">
+			<div class="manual-inputfield">
+				<label>Time</label><br>
+				<input type="text" name="time" placeholder="Enter value of Time">
+			</div>
+			
+			<div class="manual-inputfield">
+				<label>V1</label><br>
+				<input type="text" name="v1" placeholder="Enter value of V1">
+			</div>
+			<div class="manual-inputfield">
+				<label>V2</label><br>
+				<input type="text" name="v2" placeholder="Enter value of V2">
+			</div>
+			<div class="manual-inputfield">
+				<label>V3</label><br>
+				<input type="text" name="v3" placeholder="Enter value of V3">
+			</div>
+			<div class="manual-inputfield">
+				<label>V4</label><br>
+				<input type="text" name="v4" placeholder="Enter value of V4">
+			</div>
+			<div class="manual-inputfield">
+				<label>V5</label><br>
+				<input type="text" name="v5" placeholder="Enter value of V5">
+			</div>
+			
+			<div class="manual-inputfield">
+				<label>V6</label><br>
+				<input type="text" name="v6" placeholder="Enter value of V6">
+			</div>
+			
+			<div class="manual-inputfield">
+				<label>V7</label><br>
+				<input type="text" name="v7" placeholder="Enter value of V7">
+			</div>
+			<div class="manual-inputfield">
+				<label>V8</label><br>
+				<input type="text" name="v8" placeholder="Enter value of V8">
+			</div>
+			<div class="manual-inputfield">
+				<label>V9</label><br>
+				<input type="text" name="v9" placeholder="Enter value of V9">
+			</div>
+			<div class="manual-inputfield">
+				<label>V10</label><br>
+				<input type="text" name="v10" placeholder="Enter value of V10">
+			</div>
+			<div class="manual-inputfield">
+				<label>V11</label><br>
+				<input type="text" name="v11" placeholder="Enter value of V11">
+			</div>
+			<div class="manual-inputfield">
+				<label>V12</label><br>
+				<input type="text" name="v12" placeholder="Enter value of V12">
+			</div>
+			<div class="manual-inputfield">
+				<label>V13</label><br>
+				<input type="text" name="v13" placeholder="Enter value of V13">
+			</div>
+			
+			<div class="manual-inputfield">
+				<label>V14</label><br>
+				<input type="text" name="v14" placeholder="Enter value of V14">
+			</div>
+			<div class="manual-inputfield">
+				<label>V15</label><br>
+				<input type="text" name="v15" placeholder="Enter value of V15">
+			</div>
+			<div class="manual-inputfield">
+				<label>V16</label><br>
+				<input type="text" name="v16" placeholder="Enter value of V16">
+			</div>
+			<div class="manual-inputfield">
+				<label>V17</label><br>
+				<input type="text" name="v17" placeholder="Enter value of V17">
+			</div>
+			<div class="manual-inputfield">
+				<label>V18</label><br>
+				<input type="text" name="v18" placeholder="Enter value of V18">
+			</div>
+			
+			<div class="manual-inputfield">
+				<label>V19</label><br>
+				<input type="text" name="v19" placeholder="Enter value of V19">
+			</div>
+			<div class="manual-inputfield">
+				<label>V20</label><br>
+				<input type="text" name="v20" placeholder="Enter value of V20">
+			</div>
+			<div class="manual-inputfield">
+				<label>V21</label><br>
+				<input type="text" name="v21" placeholder="Enter value of V21">
+			</div>
+			<div class="manual-inputfield">
+				<label>V22</label><br>
+				<input type="text" name="v22" placeholder="Enter value of V22">
+			</div>
+			<div class="manual-inputfield">
+				<label>V23</label><br>
+				<input type="text" name="v23" placeholder="Enter value of V23">
+			</div>
+			<div class="manual-inputfield">
+				<label>V24</label><br>
+				<input type="text" name="v24" placeholder="Enter value of V24">
+			</div>
+			<div class="manual-inputfield">
+				<label>V25</label><br>
+				<input type="text" name="v25" placeholder="Enter value of V25">
+			</div>
+			<div class="manual-inputfield">
+				<label>V26</label><br>
+				<input type="text" name="v26" placeholder="Enter value of V26">
+			</div>
+			<div class="manual-inputfield">
+				<label>V27</label><br>
+				<input type="text" name="v27" placeholder="Enter value of V27">
+			</div>
+			<div class="manual-inputfield">
+				<label>V28</label><br>
+				<input type="text" name="v28" placeholder="Enter value of V28">
+			</div>
+			<div class="manual-inputfield">
+				<label>Amount</label><br>
+				<input type="text" name="amount" placeholder="Enter value of Amount">
+			</div>
+        </main>
+        <input type="submit" name="" class="btn btn-primary" id="btn" value="Submit">
+		</form>
+	</div>
+</div> 
+</section><!-- End Hero -->
+</main>
+<script>
+	// Initialize tooltips
+	var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+	var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+	  return new bootstrap.Tooltip(tooltipTriggerEl)
+	})
+  </script>
+{% endblock content %}

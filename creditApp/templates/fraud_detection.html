@@ -1,0 +1,32 @@
+{% extends "base.html"%}
+{% block title %}
+Predictions
+{% endblock title %}
+{% block style %}
+#predict{
+    margin-top:30px;
+    text-align:center;
+}
+#action{
+    width:50vw;
+    height:10vh;
+    margin:20px auto 50px;
+    padding:100px 50px;
+    display:flex;
+    justify-content:center;
+    align-item:center;
+    flex-direction:column;
+    border:1px solid grey;
+    box-shadow:5px 5px 5px grey;
+    border-radius:5px;
+    background-color:#F5F5F5;
+}
+{% endblock style %}
+{% block content %}
+    <h4 id="predict"><b>Predict Record</b> </h4>
+    <div class="container" id="action">
+        <a href="{% url 'add_manual' %}" class="btn btn-danger">Enter form data manually</a>
+        </br>
+        <a href="{% url 'add_csv' id %}" class="btn btn-danger">Predict multiple CSV record</a>
+    </div>
+{% endblock content %}

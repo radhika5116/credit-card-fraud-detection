@@ -1,0 +1,52 @@
+{% extends "base.html"%}
+{% block title %}
+Analysis
+{% endblock title %}
+{% block style %}
+#header2{
+  text-align:center;
+  margin-top:1em;
+  margin-bottom:1em;
+}
+#table1{
+  width:60%;
+  height:50%;
+  margin:0 auto 50px;
+}
+{% endblock style %}
+{% block content %}
+  <h4 id="header2"><b>Credit Card Dataset Analysis</b></h4>
+  <div class="container" id="table1">
+  <table  class="table table-success table-bordered">
+    
+    <tr>
+      <td>Data Shape</td>
+      <td>({{ data_shape.0 }},{{ data_shape.1 }})</td>
+    </tr>
+    <tr>
+      <td>Unique Target Values</td>
+      <td>[{{ unique_targets|join:" " }}]</td>
+    </tr>
+    <tr>
+      <td>Percentage of Non-Fraudulent Transactions:</td>
+      <td>{{ percent_no_problem }}%</td>
+    </tr>
+    <tr>
+      <td>Percentage of Fraudulent Transactions:</td>
+      <td>{{ percent_problem }}%</td>
+    </tr>
+    <tr>
+      <td>Null Values</td>
+      <td>{{ has_null }}</td>
+    </tr>
+    <tr>
+      <td>Total Fraudulent Transactions in Dataset</td>
+      <td>{{ fraud_shape.0 }}</td>
+    </tr>
+    <tr>
+      <td>Total Normal Transaction in Dataset</td>
+      <td>{{ normal_shape.0 }}</td>
+    </tr>
+  </table>
+  </div>
+{% endblock content %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}
+    Account-detail
+{% endblock title %}
+{% block style %}
+
+.container1{
+    width:35%;
+    height:auto;
+    padding:12px;
+    margin: 0 auto 30px;
+    border: 2px solid black;
+    background: #F0FFFF;
+    border-radius:8px;
+}
+.container1 h4{
+    text-align:center;
+    color:black;
+    font-weight:bold;
+
+}
+.container1 input{
+    width:90%;
+    margin:5px 20px;
+    border: 1px solid black;
+    background:transparent;
+}
+.container1 label{
+    margin-left:19px;
+}
+.container1 .btn{
+    height:10%;
+    width:40%;
+    margin: 10px 120px;
+    font-weight:16px;
+}
+{% endblock style %}
+{% block content %}
+<div class="container1 mt-5">
+    <h4 class="mb-4">Edit Profile</h4>
+    <form method="POST" action="">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="username"><b>Username:</b></label>
+            <input type="text" class="form-control" id="username" name="username" value="{{ user.username }}" required>
+        </div>
+        <div class="form-group">
+            <label for="email"><b>Email:</b></label>
+            <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+        </div>
+        <div class="form-group">
+            <label for="first_name"><b>First Name:</b></label>
+            <input type="text" class="form-control" id="first_name" name="first_name" value="{{ user.first_name }}" required>
+        </div>
+        <div class="form-group">
+            <label for="last_name"><b>Last Name:</b></label>
+            <input type="text" class="form-control" id="last_name" name="last_name" value="{{ user.last_name }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</div>
+{% endblock content %}

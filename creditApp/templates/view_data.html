@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}
+    Dataset 
+{% endblock title %}
+{% block style %}
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.0.5/css/dataTables.dataTables.min.css">
+
+#main {
+    padding: 20px;
+}
+.container1 {
+    margin-top: 0px;
+    margin-left: 100px;
+    width: 80vw;
+    height: calc(100vh - 200px); /* Adjusted height to accommodate the heading */
+    overflow: auto;
+    border: 2px solid grey;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th{
+    background:#47478D !important;
+    color:#ffff !important;
+    text-align:center;
+}
+th, td {
+    padding: 8px;
+    border: 1px solid black;
+    background: #F8F8FF;
+}
+#heading {
+    font-weight: bold;
+    margin-top: 40px;
+    margin-left: 100px;
+    margin-right: 140px;
+    text-align:center;
+    <!-- color:#191970; -->
+    <!-- border:1px solid grey; -->
+    <!-- background:#BCC4CC; -->
+    
+}
+
+{% endblock style %}
+{% block content %}
+<main id="main">
+    <h3 id="heading">VIEW DATASET</h3>
+    <div class="container1">
+        <table id="example">
+            
+        </table>
+    </div>
+</main>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.5/js/dataTables.min.js"></script>
+<script>
+    jQuery.noConflict();
+    jQuery(document).ready(function () {
+        var columns = [
+            { title: "Sr No." },
+            // Add other hardcoded columns if any.
+            //...
+        ];
+
+        // Assuming you have 'columns' from the Django context
+        {% for col in columns %}
+        columns.push({ title: "{{ col }}" });
+        {% endfor %}
+
+        var dataTable = jQuery('#example').DataTable({
+            /*searching: false  */
+            serverSide: true,
+            ajax: {
+                url: "{% url 'retrieve_data_by_id' id %}",  // Adjust this if necessary
+                type: 'GET'
+            },
+            columns: columns,
+            dom: 'Bfrtip',
+            buttons: [
+                {
+                    extend: 'copy',
+                    text: 'Copy'
+                },
+                {
+                    extend: 'excel',
+                    text: 'Download excel'
+                },
+            ],
+            initComplete: function () {
+                var btns = jQuery('.dt-button');
+                btns.addClass('btn btn-primary btn-sm');
+                btns.removeClass('dt-button');
+            },
+            pageLength: 100,
+            lengthMenu: [[100, 250, 500, 1000], [100, 250, 500, 1000]]
+        });
+        dataTable.on('draw', function() {
+            jQuery('.dataTables_filter input').css('display', 'none');
+        });
+    });
+</script>
+{% endblock content %}

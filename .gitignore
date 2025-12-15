@@ -1,0 +1,23 @@
+# virtual environment
+venv/
+
+# Django
+db.sqlite3
+*.log
+
+#python cache
+__pycache__/
+*.pyc 
+
+# ML artifacts
+savedModel/
+
+# Uploads
+uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/

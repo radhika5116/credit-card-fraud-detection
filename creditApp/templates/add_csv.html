@@ -1,0 +1,60 @@
+{% extends "base.html"%}
+{% block title %}
+Predict-CSV
+{% endblock title %}
+{% block style %}
+#header2{
+  text-align:center;
+  color:black;
+  margin-top:25px;
+}
+.btn{ 
+    width: 25%; 
+    margin: 10px 120px 50px;
+    padding: 10px;
+    font-size: 14px;
+    border-style: none; 
+} 
+.btn:hover{ 
+    opacity: 0.8; 
+} 
+.btn-cover{ 
+    width: 90%;
+    {% comment %} margin: 20px 100px 100px 100px;  {% endcomment %}
+}
+.fraud-container1{
+  margin:50px 38% 50px;
+  border:2px solid black;
+  width:24vw;
+  height:40vh;
+  background-color:#F0FFFF;
+  border-radius:2px;
+  padding-bottom:25px;
+}
+{% endblock style %}
+{% block content %}
+<main id="main">
+  <!-- ======= Hero Section ======= -->
+  <section id="homesection" style="padding: 0px 0px">
+    <div class="fraud-container1">
+      <div id="header-container">
+        <h4 id="header2"><b>Upload csv Record </b></h4>
+      </div>
+      <div class="singlefilediv">
+        <form
+          method="POST"
+          action="{% url 'predict_csv_multi' id %}"
+          class="upload-form"
+          enctype="multipart/form-data"
+        >
+          {% csrf_token %}
+          <input id="file" class="file" type="FILE" name="actual_file_name" style="margin-left:50px;margin-top:25px;" accept=".csv"/><br/>
+          </br>
+          <input class="btn btn-success" type="submit" name="" value="Submit" />
+        </form>
+      </div>
+    </div>
+  </section>
+  <!-- End Hero -->
+</main>
+{% endblock content %} 

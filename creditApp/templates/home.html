@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block  title %}
+    Home
+{% endblock title %}
+{% block style %}
+body {
+    font-family: Times New Roman;
+    margin: 0;
+    padding: 0;
+    background-color: #f2f2f2;
+}
+
+.container1 {
+    max-width: 600px;
+    margin: 50px auto;
+    border:grey solid 1px;
+    padding: 20px;
+    background-color: #F8F8FF;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom:10px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+{% endblock style %}
+{% block content %}
+
+<div class="container1">
+    <h3><b>Upload Credit Card Data</b></h3>
+    <form action="{% url 'upload_data' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="text-input">File Name:</label>
+            <input type="text" id="text-input" name="data_file_name" placeholder="Enter File Name...">
+        </div>
+        <div class="form-group ">
+            <label for="file-input">Choose File:</label>
+            <input type="file" id="file-input"  name="actual_file_name" >
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+    {% if message %}
+        <div class="alert {{ alert_class }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endif %}
+</div>
+{% endblock content%}
+
